@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: <small> <a href=""> University of California, San Diego</a> </small>
+subtitle: <small> <a href="http://ucsd.edu/"> University of California, San Diego</a> </small>
 
 profile:
   align: right
