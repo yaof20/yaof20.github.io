@@ -3,8 +3,8 @@ layout: about
 title: About
 permalink: /
 subtitle: >
-  <small> <a href="mailto:fengyao@ucsd.edu"> fengyao@ucsd.edu</a> </small>
-  <small> <a href="https://cse.ucsd.edu"> Computer Science & Engineering</a> </small>
+  <small> <a href="mailto:fengyao@ucsd.edu"> fengyao@ucsd.edu</a> </small> <br>
+  <small> <a href="https://cse.ucsd.edu"> Computer Science & Engineering</a> </small> <br>
   <small> <a href="https://ucsd.edu/"> University of California, San Diego</a> </small>
 
 profile:
