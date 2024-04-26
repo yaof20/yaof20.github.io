@@ -2,7 +2,10 @@
 layout: about
 title: About
 permalink: /
-subtitle: <small> <a href="https://ucsd.edu/"> University of California, San Diego</a> </small>
+subtitle: >
+  <small> <a href="mailto:fengyao@ucsd.edu"> fengyao@ucsd.edu</a> </small>
+  <small> <a href="https://cse.ucsd.edu"> Computer Science & Engineering</a> </small>
+  <small> <a href="https://ucsd.edu/"> University of California, San Diego</a> </small>
 
 profile:
   align: right
@@ -16,7 +19,7 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-Hi! I am a first-year Ph.D. student in Computer Science at [UCSD](http://cse.ucsd.edu/).
+Hi! I am a first-year Ph.D. student in Computer Science at [**UCSD**](http://cse.ucsd.edu/).
 
 My research generally lies in Natural Language Processing, and now I am interested in: (1) developing modular and efficient LLMs with minimal efforts and (2) building interdisciplinary (e.g., business, biology, law) applications. Previously, I worked on Information Extraction (especially Event Extraction) and Informaion Retrieval.
 
