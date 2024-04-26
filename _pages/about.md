@@ -9,7 +9,7 @@ profile:
   align: right
   image: prof_pic.jpg
   image_circular: false # crops the image to make it circular
-  more_info: fengyao[AT]ucsd.edu
+  more_info: <a href="mailto:fengyao@ucsd.edu"> fengyao[AT]ucsd.edu</a>
 
 news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
