@@ -381,13 +381,13 @@ ul.task-list input[type="checkbox"] {
 
     a {
       i::before {
-        color: var(--grey-color);
+        color: var(--grey-color-light);
         transition-property: all 0.2s ease-in-out;
       }
 
       &:hover {
         i::before {
-          color: var(--grey-color);
+          color: var(--grey-color-light);
         }
       }
     }
