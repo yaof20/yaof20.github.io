@@ -161,8 +161,11 @@
     {% if hook_exists == 'true' %}
       {% include hook/bib.liquid %}
     {% endif %}
+    {% if entry.comment %}
+      {% capture entrycomment %}{{ entry.comment }}{% endcapture %}
+    {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
-    {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
+    {% capture periodical %}{{ entrytype }}{{ entrymonth }} {{ entrycomment }}{% endcapture %}
     <div class="periodical">
       {{ periodical | strip }}
     </div>
