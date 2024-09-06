@@ -162,10 +162,10 @@
       {% include hook/bib.liquid %}
     {% endif %}
     {% if entry.comment %}
-      {% capture entrycomment %}{{ entry.comment }}{% endcapture %}
+      {% capture entrycomment %}, (<span style="color: #00008B;"><strong>{{ entry.comment }}</strong></span>){% endcapture %}
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
-    {% capture periodical %}{{ entrytype }}{{ entrymonth }}, <span style="color: darkblue;"><strong>{{ entrycomment }}</strong></span> {% endcapture %}
+    {% capture periodical %}{{ entrytype }}{{ entrymonth }}  {{ entrycomment }} {% endcapture %}
     <div class="periodical">
       {{ periodical | strip }}
     </div>
