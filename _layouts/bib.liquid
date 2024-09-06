@@ -163,7 +163,12 @@
     {% endif %}
     {% if entry.comment %}
       {% capture entrycomment %}, (<span style="color: #00008B;"><strong>{{ entry.comment }}</strong></span>){% endcapture %}
+    {% else %}
+      {% capture entrycomment %}
+      {}
+      {% endcapture %}
     {% endif %}
+
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% capture periodical %}{{ entrytype }}{{ entrymonth }}  {{ entrycomment }} {% endcapture %}
     <div class="periodical">
