@@ -20,4 +20,4 @@ Hi! My name is Feng (姚峰 in Chinese). I am a first-year CS Ph.D. student at *
 My research interest genearlly lies in Natural Language Processing. Since 2024 Summer, I have been interning with [Dr. Liyuan Liu](https://liyuanlucasliu.github.io/) and [Dr. Yelong Shen](https://scholar.google.com/citations?user=S6OFEFEAAAAJ&hl=en) at **Microsoft Research & GenAI**. Currently, I am interested in:
 -  Developing modular and scalable LLMs (e.g., Mixture-of-Experts)
 -  Understanding the mechanistic interpretability of LLMs
--  Building interdisciplinary (e.g., business, law) applications 
+-  Building interdisciplinary (e.g., business, law) applications
