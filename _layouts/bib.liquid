@@ -165,7 +165,7 @@
       {% capture entrycomment %}{{ entry.comment }}{% endcapture %}
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
-    {% capture periodical %}{{ entrytype }}{{ entrymonth }} {{ entrycomment }}{% endcapture %}
+    {% capture periodical %}{{ entrytype }}{{ entrymonth }}, (<strong>{{ entrycomment }}</strong>) {% endcapture %}
     <div class="periodical">
       {{ periodical | strip }}
     </div>
