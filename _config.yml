@@ -16,7 +16,7 @@ icon: ucsd.png # the emoji used as the favicon (alternatively, provide image nam
 
 url: https://yaof20.github.io # the base hostname & protocol for your site
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
-last_updated: false # set to true if you want to display last updated in the footer
+last_updated: true # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 
 # -----------------------------------------------------------------------------
@@ -47,7 +47,7 @@ navbar_fixed: true
 footer_fixed: true
 
 # Dimensions
-max_width: 850px
+max_width: 1100px
 
 # TODO: add layout settings (single page vs. multi-page)
 
