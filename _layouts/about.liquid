@@ -70,5 +70,11 @@ layout: default
       </h2>
       {% include selected_papers.liquid %}
     {% endif %}
+    {% if page.experience_section %}
+      {% include experience.liquid %}
+    {% endif %}
+    {% if page.talk_section %}
+      {% include talk.liquid %}
+    {% endif %}
   </article>
 </div>
