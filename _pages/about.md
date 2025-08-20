@@ -23,4 +23,4 @@ I am a second-year Ph.D. student in Computer Science at **UCSD**, advised by [Pr
   
 My research interest genearlly lies in the intersection of Natural Language Processing and Deep Learning. Recently, I have been focusing on training Mixture-of-Experts (MoE) and improving the efficiency of large-scale Reinforcement Learning. 
 
-Feel free to reach out if you want to collaborate with me. :)
+Feel free to reach out if you want to collaborate with me. :) 
