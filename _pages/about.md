@@ -19,8 +19,6 @@ talk_section: true
 
 Hi! My name is Feng (姚峰 in Chinese). 
 
-I am a third-year Ph.D. student in Computer Science at **UCSD**, advised by [Prof. Jingbo Shang](https://shangjingbo1226.github.io/) and [Prof. Vish Krishnan](https://rady.ucsd.edu/faculty-research/faculty/vish-krishnan.html). Previously, I received my master's degree from **Tsinghua University**, advised by [Prof. Zhiyuan Liu](https://scholar.google.com/citations?user=dT0v5u0AAAAJ&hl) and [Prof. Weixing Shen](https://oxcaigg.oii.ox.ac.uk/people/weixing-shen/).
+I am a third-year Ph.D. student at **UCSD**, advised by [Prof. Jingbo Shang](https://shangjingbo1226.github.io/) and [Prof. Vish Krishnan](https://rady.ucsd.edu/faculty-research/faculty/vish-krishnan.html). Previously, I received my master's degree from **Tsinghua University**, advised by [Prof. Zhiyuan Liu](https://scholar.google.com/citations?user=dT0v5u0AAAAJ&hl) and [Prof. Weixing Shen](https://oxcaigg.oii.ox.ac.uk/people/weixing-shen/).
   
 My research interest genearlly lies in the intersection of Natural Language Processing and Deep Learning. Recently, I have been focusing on training Mixture-of-Experts (MoE) and improving the efficiency of large-scale Reinforcement Learning.  
-
-Feel free to reach out if you want to collaborate with me. :) 
