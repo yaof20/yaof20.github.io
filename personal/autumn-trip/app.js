@@ -1,14 +1,17 @@
 (() => {
   "use strict";
-  const days = window.AUTUMN_TRIP.days;
+  const trip = window.AUTUMN_TRIP;
+  const plans = trip.plans;
+  let planId = "foliage";
+  let days = [trip.start, ...plans[planId].days, ...trip.tail];
   const detail = document.getElementById("day-detail");
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
-  const storageKey = "feng-autumn-trip-2026-v1";
+  const storageKey = "feng-autumn-trip-2026-up-v2";
   let selected = days[2];
   let nycAlternative = false;
-  let mapMode = "day";
+  let mapMode = "michigan";
   let map;
   let layers;
   let activeMarkers = [];
@@ -47,6 +50,119 @@
       waypoints: day.route.slice(1, -1).join("|"),
     });
     return `https://www.google.com/maps/dir/?${params}`;
+  }
+
+  function syncURL() {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set("plan", planId);
+      url.hash = `day-${selected.id}`;
+      history.replaceState(null, "", url);
+    } catch {
+      /* Local file previews may not allow history changes. */
+    }
+  }
+
+  function renderPlan() {
+    const plan = plans[planId];
+    document.querySelectorAll("[data-plan]").forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.plan === planId),
+      );
+    });
+    document.getElementById("plan-summary").innerHTML = `<strong>${escapeHTML(
+      plan.name,
+    )} · ${escapeHTML(plan.effort)}</strong><p>${escapeHTML(
+      plan.description,
+    )} ${escapeHTML(
+      plan.mileage,
+    )}，含 10/2–6 全段。点击日期看细节，点「自驾全线」比较路线。</p>`;
+    document.getElementById("stay-plan-name").textContent = plan.name;
+    const stays = [
+      [
+        "10/1",
+        "ORD 机场附近 · 1 晚",
+        "若 10/2 凌晨到店，仍订 10/1 入住并提前告知晚到，确认接驳车。",
+      ],
+      ...plan.lodgings,
+      [
+        "10/6",
+        "Chicago Loop / River North · 1 晚",
+        "还车后进城；次日原计划早班飞 BOS，最终按出票时间安排早起。",
+      ],
+      [
+        "10/7",
+        "Boston Back Bay · 1 晚",
+        "方便公共图书馆与 Newbury Street；早到先寄存行李。",
+      ],
+      [
+        "10/8–9",
+        "NYC Midtown / Penn Station 附近 · 2 晚",
+        "两晚住同一家，方便地铁与前往 EWR。",
+      ],
+      [
+        "10/10",
+        "SF 家中或 SFO 附近 · 1 晚",
+        "给国际段留缓冲；住家可从预算中扣掉一晚酒店。",
+      ],
+    ];
+    document.getElementById("stay-list").innerHTML = stays
+      .map(
+        ([date, title, note]) =>
+          `<div class="stay-row"><time>${escapeHTML(
+            date,
+          )}</time><div><strong>${escapeHTML(title)}</strong><p>${escapeHTML(
+            note,
+          )}</p></div></div>`,
+      )
+      .join("");
+    const money = (value) => "$" + value.toLocaleString("en-US");
+    const range = (values) => values.map(money).join("–");
+    const totals = [
+      1800 + plan.car[0] + 880 + 400,
+      3200 + plan.car[1] + 1540 + 800,
+    ];
+    document.getElementById("budget-plan").textContent =
+      ` 当前：${plan.name}。`;
+    document.getElementById("budget-car").textContent = range(plan.car);
+    document.getElementById("budget-total").textContent = range(totals);
+    document.getElementById("budget-buffer").textContent =
+      "约 " + range(totals.map((total) => Math.ceil((total * 1.15) / 10) * 10));
+  }
+
+  function checkKey(input) {
+    return input.hasAttribute("data-plan-check")
+      ? `${planId}:${input.dataset.check}`
+      : input.dataset.check;
+  }
+
+  function selectPlan(id, scroll = false) {
+    if (!Object.hasOwn(plans, id)) return;
+    const date = selected.id;
+    planId = id;
+    days = [trip.start, ...plans[planId].days, ...trip.tail];
+    selected = days.find((day) => day.id === date) || days[2];
+    mapMode = "michigan";
+    saved.plan = planId;
+    persist();
+    document.querySelectorAll("[data-plan-check]").forEach((input) => {
+      input.checked = saved[checkKey(input)] === true;
+    });
+    renderPlan();
+    renderNavigation();
+    renderDetail();
+    renderMap();
+    renderPrint();
+    updateProgress();
+    syncURL();
+    if (scroll)
+      document
+        .getElementById("itinerary")
+        .scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth" });
+    document
+      .querySelector(`.plan-button[data-plan="${planId}"]`)
+      .focus({ preventScroll: true });
   }
 
   function renderDetail() {
@@ -127,11 +243,7 @@
     renderNavigation();
     renderDetail();
     renderMap();
-    try {
-      history.replaceState(null, "", `#day-${selected.id}`);
-    } catch {
-      /* Local file previews may not allow history changes. */
-    }
+    syncURL();
     const button = document.querySelector(
       `.day-button[data-day="${selected.id}"]`,
     );
@@ -165,7 +277,11 @@
       );
       return;
     }
-    map = L.map("map", { scrollWheelZoom: false, worldCopyJump: true });
+    map = L.map("map", {
+      scrollWheelZoom: false,
+      worldCopyJump: true,
+      zoomAnimation: false,
+    });
     const tiles = L.tileLayer(
       "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       {
@@ -191,13 +307,14 @@
         .getElementById(`${mode}-map`)
         .setAttribute("aria-pressed", String(mapMode === mode));
     if (!map) return;
+    map.stop();
     layers.clearLayers();
     activeMarkers = [];
     const visibleDays =
       mapMode === "all"
         ? days
         : mapMode === "michigan"
-          ? days.filter((day) => day.region === "Michigan")
+          ? days.filter((day) => day.roadTrip)
           : [selected];
     const coords = [];
     visibleDays.forEach((originalDay) => {
@@ -254,7 +371,9 @@
 
   function renderPrint() {
     const print = document.getElementById("print-itinerary");
-    print.innerHTML = `<h2>每日行程 · 全部日期</h2>${days
+    print.innerHTML = `<h2>${escapeHTML(
+      plans[planId].name,
+    )} · 每日行程 · 10/1–10/11</h2>${days
       .map((originalDay) => {
         const day = effectiveDay(originalDay);
         return `<article class="print-day"><h3>${day.date} ${
@@ -294,6 +413,14 @@
     document.getElementById("storage-notice").hidden = false;
   }
   nycAlternative = saved.nyc === "island";
+  const requestedPlan = new URLSearchParams(location.search).get("plan");
+  if (requestedPlan && Object.hasOwn(plans, requestedPlan))
+    planId = requestedPlan;
+  else if (typeof saved.plan === "string" && Object.hasOwn(plans, saved.plan))
+    planId = saved.plan;
+  days = [trip.start, ...plans[planId].days, ...trip.tail];
+  selected = days[2];
+  saved.plan = planId;
 
   function persist() {
     try {
@@ -304,15 +431,18 @@
   }
 
   document.querySelectorAll("[data-check]").forEach((input) => {
-    input.checked = saved[input.dataset.check] === true;
+    input.checked = saved[checkKey(input)] === true;
     input.addEventListener("change", () => {
-      saved[input.dataset.check] = input.checked;
+      saved[checkKey(input)] = input.checked;
       persist();
       updateProgress();
     });
   });
 
   document.addEventListener("click", (event) => {
+    const planButton = event.target.closest("[data-plan]");
+    if (planButton)
+      selectPlan(planButton.dataset.plan, planButton.dataset.jump === "true");
     const dayButton = event.target.closest("[data-day]");
     if (dayButton) {
       selectDay(
@@ -344,7 +474,7 @@
       }
       const marker = activeMarkers[Number(stop.dataset.stop)];
       if (marker) {
-        map.setView(marker.getLatLng(), 13, { animate: !reducedMotion });
+        map.setView(marker.getLatLng(), 13, { animate: false });
         marker.openPopup();
         if (window.innerWidth <= 800)
           document.querySelector(".map-panel").scrollIntoView({
@@ -370,8 +500,12 @@
     if (match) selectDay(match[1], true);
   });
   const initial = location.hash.match(/^#day-(\d{4})$/);
-  if (initial) selected = days.find((day) => day.id === initial[1]) || selected;
+  if (initial) {
+    selected = days.find((day) => day.id === initial[1]) || selected;
+    mapMode = "day";
+  }
   initMap();
+  renderPlan();
   renderNavigation();
   renderDetail();
   renderMap();

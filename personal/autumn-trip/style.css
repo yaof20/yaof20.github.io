@@ -299,6 +299,96 @@ h2 {
   margin-left: 7px;
   color: var(--accent);
 }
+.plan-selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.plan-button {
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  text-align: left;
+}
+.plan-button strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.plan-button span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.plan-button[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--ink);
+}
+.plan-summary {
+  padding: 12px 16px;
+  background: #eee9df;
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+.plan-summary strong {
+  font-size: 12px;
+}
+.plan-summary p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.comparison-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.comparison-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 800px;
+  background: var(--surface);
+}
+.comparison-table caption {
+  text-align: left;
+  padding: 14px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--soft);
+}
+.comparison-table th,
+.comparison-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.comparison-table thead th {
+  color: var(--accent);
+}
+.comparison-table th:first-child {
+  width: 70px;
+  white-space: nowrap;
+}
+.comparison-table td {
+  width: 31%;
+}
+.comparison-table td span,
+.comparison-table td small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.editor-note p + p {
+  margin-top: 12px;
+}
 .day-nav {
   display: flex;
   gap: 6px;
@@ -1254,5 +1344,52 @@ h2 {
   }
   a {
     overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 520px) {
+  .plan-selector {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .plan-button {
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .plan-button strong {
+    font-size: 12px;
+  }
+  .plan-button span {
+    font-size: 10px;
+    margin: 0;
+  }
+}
+@media print {
+  .plan-selector,
+  .decision-card > button {
+    display: none;
+  }
+  .comparison-scroll {
+    overflow: visible;
+  }
+  .comparison-table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .comparison-table th,
+  .comparison-table td {
+    padding: 7px;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+  .comparison-table td span,
+  .comparison-table td small {
+    font-size: 9px;
+  }
+  .comparison-table th:first-child {
+    width: 40px;
   }
 }

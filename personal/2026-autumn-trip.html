@@ -7,14 +7,14 @@
     <meta name="theme-color" content="#f6f4ed" />
     <meta
       name="description"
-      content="十月的湖与城：密歇根自驾赏秋、芝加哥、波士顿与纽约旅行手册。每日行程、互动地图、预订与出行清单。"
+      content="十月的湖与城：10 月 1 日登记后出发：野猪山追枫、环密歇根湖、画岩轻松游三套方案。行程、地图、住宿与预算一起切换。"
     />
     <title>十月的湖与城 · 2026 秋日旅行手册</title>
     <link rel="stylesheet" href="autumn-trip/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="autumn-trip/style.css" />
+    <link rel="stylesheet" href="autumn-trip/style.css?v=20260921-up-v2" />
     <script defer src="autumn-trip/leaflet/leaflet.js"></script>
-    <script defer src="autumn-trip/data.js"></script>
-    <script defer src="autumn-trip/app.js"></script>
+    <script defer src="autumn-trip/data.js?v=20260921-up-v2"></script>
+    <script defer src="autumn-trip/app.js?v=20260921-up-v2"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到行程</a>
@@ -34,18 +34,18 @@
       <section class="hero" aria-labelledby="trip-title">
         <div class="hero-copy">
           <p class="eyebrow">
-            <span class="tiny-leaf" aria-hidden="true">✳</span> OCT 02 — OCT 12
+            <span class="tiny-leaf" aria-hidden="true">✳</span> OCT 01 — OCT 12
             · A JOURNEY TOGETHER
           </p>
           <h1 id="trip-title">
             十月的<span>湖与城</span><i aria-hidden="true">.</i>
           </h1>
           <p class="hero-description">
-            把秋天留给湖岸与森林，把夜晚留给城市。<br />从旧金山的纪念日出发，在密歇根慢慢找秋色，再一路向东。
+            10 月 1 日登记之后，去上半岛寻找大片秋色。<br />三种走法，同一段纪念旅行；看林海，也留时间看湖与城。
           </p>
           <div class="hero-tags">
-            <span>密歇根自驾 3 晚</span><span>芝加哥 · 波士顿 · 纽约</span
-            ><span>双人旅行 · 建议版</span>
+            <span>10/1 晚出发 · 三种赏枫方案</span
+            ><span>芝加哥 · 波士顿 · 纽约</span><span>双人旅行 · 建议版</span>
           </div>
         </div>
         <div
@@ -56,7 +56,7 @@
           <div class="art-route">
             <span>SF</span><b>↗</b
             ><span class="art-destination"
-              >Michigan<small>LAKES & FALL COLORS</small></span
+              >Michigan<small>UPPER PENINSULA / FALL COLORS</small></span
             ><b>↘</b>
           </div>
           <div class="art-route second">
@@ -72,9 +72,10 @@
       <aside class="planning-note">
         <span class="note-dot" aria-hidden="true"></span>
         <p>
-          <strong>先按 2026 年、机票可调整规划。</strong>保留 10/2
-          白天登记拍照；原东海岸航班仅作参考，未核实班次。所有时间为当地时间。10/11
-          从 SFO 出发，预计 <strong>10/12 抵达上海</strong>，以出票日期为准。
+          <strong>10/1 结婚登记，晚间即可出发。</strong>年份仍按 2026
+          规划；三套方案均为 10/2 ORD 取车、10/6 同点还车，再接 10/7 波士顿与
+          10/8–9 纽约。航班未核实；美国时间标注 CT（中部）/ ET（东部），ET 快 1
+          小时。10/11 飞上海，预计 <strong>10/12 抵达</strong>。
         </p>
       </aside>
 
@@ -98,6 +99,32 @@
             选择日期，查看当天行程与地图 <span aria-hidden="true">↙</span>
           </p>
         </div>
+        <div class="plan-selector" aria-label="选择赏枫方案">
+          <button
+            type="button"
+            class="plan-button"
+            data-plan="foliage"
+            aria-pressed="true"
+          >
+            <strong>A · 追枫优先</strong><span>野猪山 + 画岩</span></button
+          ><button
+            type="button"
+            class="plan-button"
+            data-plan="loop"
+            aria-pressed="false"
+          >
+            <strong>B · 环湖体验</strong
+            ><span>沙丘 + 大桥 + 上半岛</span></button
+          ><button
+            type="button"
+            class="plan-button"
+            data-plan="slow"
+            aria-pressed="false"
+          >
+            <strong>C · 轻松深入</strong><span>画岩 + Hiawatha</span>
+          </button>
+        </div>
+        <div id="plan-summary" class="plan-summary" aria-live="polite"></div>
         <div id="day-nav" class="day-nav" aria-label="选择行程日期"></div>
         <div class="planner">
           <article
@@ -116,7 +143,7 @@
                 <button id="day-map" type="button" aria-pressed="true">
                   当天</button
                 ><button id="michigan-map" type="button" aria-pressed="false">
-                  密歇根</button
+                  自驾全线</button
                 ><button id="all-map" type="button" aria-pressed="false">
                   全程
                 </button>
@@ -134,13 +161,15 @@
               <span class="map-bottom-icon" aria-hidden="true">✳</span>
               <div>
                 <strong>追秋色，也给天气留一点余地。</strong>
-                <p>10/4 与 10/5 可对调：晴天去湖岸，秋色更好的一天留给内陆。</p>
+                <p>
+                  晴天优先留给高处林海与湖岸；跨城日期先看住宿，别直接互换。
+                </p>
               </div>
               <a
-                href="https://www.michigan.org/fall"
+                href="https://www.uptravel.com/outdoors-recreation/fall-colors/"
                 target="_blank"
                 rel="noopener noreferrer"
-                >官方秋色图 ↗</a
+                >上半岛秋色报告 ↗</a
               >
             </div>
           </div>
@@ -152,10 +181,10 @@
         <div id="overview" class="overview"></div>
         <noscript
           ><p class="notice">
-            启用 JavaScript 可查看每日详情和互动地图。路线：10/2
-            旧金山→芝加哥机场过夜；10/3–5 Traverse City 自驾；10/6 芝加哥；10/7
-            波士顿；10/8–9 纽约；10/10 旧金山；10/11 飞上海，10/12
-            抵达。下方预订、路线与清单信息无需 JavaScript。
+            启用 JavaScript 可切换三套方案及地图。三套都在 10/1 登记后晚飞
+            ORD，10/2–6 自驾、10/6 回芝加哥；下方「路线选择」完整列出 A 追枫、B
+            环湖、C 轻松游每日对照。10/7 波士顿，10/8–9 纽约，10/10 SF，10/11
+            飞上海、10/12 抵达。
           </p></noscript
         >
       </section>
@@ -173,72 +202,234 @@
           <span class="section-number">02</span>
         </div>
         <div class="decision-grid">
-          <article class="decision-card recommended">
-            <span class="card-label">推荐 · 自然与城市兼顾</span>
-            <h3>飞到密歇根，再开始自驾</h3>
+          <article class="decision-card">
+            <span class="card-label">A · 追枫优先</span>
+            <h3>野猪山 + 画岩</h3>
             <p>
-              10/2 晚 SFO → ORD，在机场附近过夜；10/3 白天 ORD → TVC，取车；10/6
-              TVC 原地还车后飞 ORD。Traverse City
-              连住三晚，省掉换酒店和跨州还车。
+              高处林海、瀑布和苏必利尔湖都覆盖；驾驶强度最高，适合两人轮换，且
+              10/1 能较早到 ORD。
             </p>
             <p>
-              <strong>先查到合适的两段 TVC 航班，再锁定酒店。</strong
-              >机场官网列有芝加哥航线，但这里未核实 10/3、10/6 班次与余票。10/6
-              尽量选中午前抵达 ORD 的班次；若更晚，删去当天游船。
+              <strong>较高 · 约 26–29 小时纯驾驶</strong><br />约 1,200–1,350
+              英里 · 10/2–6 整段含接驳与园内驾驶
             </p>
-            <a
-              href="https://tvcairport.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >TVC 官方航线与机场信息 ↗</a
+            <p>
+              <strong>重点：</strong>Lake of the Clouds、Copper Peak、Miners
+              区、Hiawatha<br /><strong>取舍：</strong
+              >画岩只有半天，不含完整环湖；10/2 是约 8 小时长途。
+            </p>
+            <button
+              type="button"
+              class="choice-button"
+              data-plan="foliage"
+              data-jump="true"
+              aria-pressed="true"
             >
+              查看A · 追枫优先的行程与地图 ↗
+            </button>
           </article>
           <article class="decision-card">
-            <span class="card-label">备选 · 不想再加短途航班</span>
-            <h3>芝加哥往返自驾，或留在周边</h3>
+            <span class="card-label">B · 环湖体验</span>
+            <h3>沙丘 + 大桥 + 上半岛</h3>
             <p>
-              ORD ↔ Traverse City 单程按
-              <strong>6–7 小时纯驾驶、7–8 小时含休息</strong
-              >预留，实际以导航为准。向东进入密歇根，钟表快一小时；返程慢一小时。
+              沿密歇根湖逆时针走一圈，风景类型最丰富；连续换住宿，10/3–5
+              都是边走边玩的日子。
             </p>
             <p>
-              若坚持全程开车：10/3 北上、10/4–5 游玩、10/6
-              全天返回，芝加哥只留晚餐。若想轻松些，就连住芝加哥，选 Morton
-              Arboretum 一日游；10 月初可能仍偏绿。
+              <strong>较高 · 约 24–27 小时纯驾驶</strong><br />约 1,200–1,350
+              英里 · 10/2–6 整段含接驳与园内驾驶
             </p>
-            <a
-              href="https://mortonarb.org/blog/top-spots-to-see-fall-color/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >芝加哥周边秋色时段说明 ↗</a
+            <p>
+              <strong>重点：</strong>Sleeping Bear、Charlevoix、Mackinac
+              Bridge、Grand Marais、画岩<br /><strong>取舍：</strong
+              >不去野猪山；登 Mackinac Island 需要替换 10/4 的东段海岸线路。
+            </p>
+            <button
+              type="button"
+              class="choice-button"
+              data-plan="loop"
+              data-jump="true"
+              aria-pressed="false"
             >
+              查看B · 环湖体验的行程与地图 ↗
+            </button>
           </article>
           <article class="decision-card">
-            <span class="card-label">秋色策略 · 不承诺满山红叶</span>
-            <h3>内陆优先，树隧道作备选</h3>
+            <span class="card-label">C · 轻松深入</span>
+            <h3>画岩 + Hiawatha</h3>
             <p>
-              当地旅游局通常预计 Petoskey 区域在 10 月第二、三周达到高峰，Tunnel
-              of Trees 更晚。10/3–5
-              偏早，因此主线选择湖景、沙丘和内陆森林，让风景不只依赖红叶。
+              把画岩和森林作为主角，Munising
+              连住两晚。最适合登记后放松，也给天气和睡眠更多余地。
             </p>
             <p>
-              <strong>截至 2026/9/21，树隧道有路段封闭绕行。</strong
-              >若临行秋色与道路条件合适，可用 Petoskey → Harbor Springs →
-              开放路段替换 10/5，不能直接照搬旧攻略跑完整条 M-119。
+              <strong>适中 · 约 19–21 小时纯驾驶</strong><br />约 850–1,000 英里
+              · 10/2–6 整段含接驳与园内驾驶
             </p>
-            <a
-              href="https://petoskeyarea.com/planning/the-seasons/fall/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >秋色季节说明 ↗</a
+            <p>
+              <strong>重点：</strong>Pictured Rocks
+              全天、Hiawatha、Kitch-iti-kipi<br /><strong>取舍：</strong
+              >不环湖、不去野猪山；仍有往返芝加哥的高速路时间。
+            </p>
+            <button
+              type="button"
+              class="choice-button"
+              data-plan="slow"
+              data-jump="true"
+              aria-pressed="false"
             >
-            <a
-              href="https://petoskeyarea.com/tunnel-of-trees-closure-information/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >封路与绕行图 ↗</a
-            >
+              查看C · 轻松深入的行程与地图 ↗
+            </button>
           </article>
+        </div>
+        <div
+          class="comparison-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="三套赏枫方案每日对照，可横向滚动"
+        >
+          <table class="comparison-table">
+            <caption>
+              三套方案，逐日比较 · 10/1 晚出发，10/6 返回芝加哥
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">日期</th>
+                <th scope="col">A · 追枫优先</th>
+                <th scope="col">B · 环湖体验</th>
+                <th scope="col">C · 轻松深入</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">10/2</th>
+                <td>
+                  <strong>北上 Ironwood</strong
+                  ><span>约 8–8.5 小时纯驾驶；含休息按 9.5–10.5 小时</span
+                  ><small>住：Ironwood / Hurley · 连住 2 晚的第 1 晚</small>
+                </td>
+                <td>
+                  <strong>芝加哥 → Traverse City</strong
+                  ><span>约 6.5–7.5 小时纯驾驶；含休息按 8–9 小时</span
+                  ><small>住：Traverse City · 1 晚</small>
+                </td>
+                <td>
+                  <strong>芝加哥 → Green Bay</strong
+                  ><span>约 4–4.5 小时纯驾驶；含午餐、休息按 5–6 小时</span
+                  ><small>住：Green Bay · 1 晚</small>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">10/3</th>
+                <td>
+                  <strong>野猪山</strong
+                  ><span>约 3.5–4.5 小时纯驾驶；园内各景点分散</span
+                  ><small>住：Ironwood / Hurley · 第 2 晚</small>
+                </td>
+                <td>
+                  <strong>睡熊沙丘 → 麦基诺</strong
+                  ><span>约 4.5–5 小时纯驾驶；景点停留与午餐另算</span
+                  ><small>住：St. Ignace · 1 晚</small>
+                </td>
+                <td>
+                  <strong>大泉 → Munising</strong
+                  ><span>约 4.5–5 小时纯驾驶；大泉含排队留 1–1.5 小时</span
+                  ><small>住：Munising / Wetmore · 连住 2 晚的第 1 晚</small>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">10/4</th>
+                <td>
+                  <strong>Copper Peak → Munising</strong
+                  ><span>约 5–5.5 小时纯驾驶；加游玩是完整的一天</span
+                  ><small>住：Munising / Wetmore · 1 晚</small>
+                </td>
+                <td>
+                  <strong>上半岛东岸 → Munising</strong
+                  ><span>约 4–4.5 小时纯驾驶；林间公路另留拍照时间</span
+                  ><small>住：Munising / Wetmore · 1 晚</small>
+                </td>
+                <td>
+                  <strong>Pictured Rocks 全天</strong
+                  ><span>约 1.5–2 小时纯驾驶；其余时间用于游玩</span
+                  ><small>住：Munising / Wetmore · 第 2 晚</small>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">10/5</th>
+                <td>
+                  <strong>画岩 → Green Bay</strong
+                  ><span
+                    >含园内与森林公路约 5–5.5
+                    小时纯驾驶；游玩、午餐与休息另算</span
+                  ><small>住：Green Bay · 1 晚</small>
+                </td>
+                <td>
+                  <strong>画岩 → Green Bay</strong
+                  ><span
+                    >含园内与森林公路约 5–5.5
+                    小时纯驾驶；游玩、午餐与休息另算</span
+                  ><small>住：Green Bay · 1 晚</small>
+                </td>
+                <td>
+                  <strong>Hiawatha → Green Bay</strong
+                  ><span>约 4.5–5 小时纯驾驶；森林停留另加 1–2 小时</span
+                  ><small>住：Green Bay · 1 晚</small>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">10/6</th>
+                <td>
+                  <strong>返回芝加哥</strong
+                  ><span>约 4–4.5 小时纯驾驶；还车、进城另预留 1.5–2 小时</span
+                  ><small>住：Chicago Loop / River North · 1 晚</small>
+                </td>
+                <td>
+                  <strong>返回芝加哥</strong
+                  ><span>约 4–4.5 小时纯驾驶；还车、进城另预留 1.5–2 小时</span
+                  ><small>住：Chicago Loop / River North · 1 晚</small>
+                </td>
+                <td>
+                  <strong>返回芝加哥</strong
+                  ><span>约 4–4.5 小时纯驾驶；还车、进城另预留 1.5–2 小时</span
+                  ><small>住：Chicago Loop / River North · 1 晚</small>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="editor-note">
+          <strong>怎么选，以及哪些旧攻略需要更新</strong>
+          <p>
+            <strong
+              >想看高处大片林海选 A；想环湖选 B；想在登记后轻松一点选
+              C。</strong
+            >A、B 的 10/2 都是长途转场，前一晚若凌晨才到 ORD，优先选
+            C，或增加一晚中转。5
+            天总车程是道路估算区间，不含用餐、拍照与拥堵；里程不代表现场峰值。
+          </p>
+          <p>
+            北下半岛的 Traverse City、睡熊沙丘与上半岛的
+            Munising、野猪山不是同一片赏秋区域。NPS 给 Pictured Rocks
+            的常见秋色高峰窗口是 9 月最后一周至 10 月前十天；你提供的 2024/2025
+            年 10/11–14 游记用于选地点，不能当作 2026 的峰值预报。<a
+              href="https://www.nps.gov/piro/faqs.htm"
+              target="_blank"
+              rel="noopener noreferrer"
+              >NPS 秋色说明 ↗</a
+            >
+          </p>
+          <p>
+            <strong>Copper Peak：</strong>2026 官网当前写仅周日 09:30–16:30 CT
+            开放、现场售票，A 因此安排 10/4；遇风雨或运营变更可取消。<a
+              href="https://copperpeak.net/the-adventure-ride/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >今年开放安排 ↗</a
+            >。<strong>Mackinac Island：</strong>B 主线过桥；若登岛，用它替换
+            10/4
+            东段海岸线，不额外叠加。<strong>国家公园年票：</strong>不覆盖州立公园、Copper
+            Peak 或渡轮。
+          </p>
         </div>
         <div class="editor-note">
           <strong>给东海岸做一点减法</strong>
@@ -266,61 +457,8 @@
         </div>
         <div class="booking-grid">
           <article class="paper-card">
-            <h3>住在哪里</h3>
-            <div class="stay-row">
-              <time>10/2</time>
-              <div>
-                <strong>ORD 机场附近 · 1 晚</strong>
-                <p>
-                  确认凌晨抵达仍可入住、接驳车运行时间；若落地已是 10/3
-                  凌晨，酒店仍订 10/2 入住，并告知晚到。
-                </p>
-              </div>
-            </div>
-            <div class="stay-row">
-              <time>10/3–5</time>
-              <div>
-                <strong>Traverse City · 3 晚</strong>
-                <p>
-                  Downtown / West Bay：晚餐散步方便；East
-                  Bay：适合比较含停车位的房型。选可取消、停车明确的住宿。
-                </p>
-              </div>
-            </div>
-            <div class="stay-row">
-              <time>10/6</time>
-              <div>
-                <strong>Chicago Loop / River North · 1 晚</strong>
-                <p>
-                  游船与市区步行方便；次日原计划 07:00 飞
-                  BOS，需接受很早出门，或改晚一班。
-                </p>
-              </div>
-            </div>
-            <div class="stay-row">
-              <time>10/7</time>
-              <div>
-                <strong>Boston Back Bay · 1 晚</strong>
-                <p>
-                  方便公共图书馆、Newbury
-                  Street；早到先寄存行李，入住按酒店时间。
-                </p>
-              </div>
-            </div>
-            <div class="stay-row">
-              <time>10/8–9</time>
-              <div>
-                <strong>NYC Midtown / Penn Station 附近 · 2 晚</strong>
-                <p>两晚同一家，方便市内交通与去 EWR；机场交通时间留足余量。</p>
-              </div>
-            </div>
-            <div class="stay-row">
-              <time>10/10</time>
-              <div>
-                <strong>SF 家中，或 SFO 附近 · 1 晚</strong>
-                <p>给国际段前一晚留缓冲，不再安排远途活动。</p>
-              </div>
-            </div>
+            <h3>住在哪里 · <span id="stay-plan-name">当前方案</span></h3>
+            <div id="stay-list"></div>
           </article>
           <article class="paper-card">
             <h3>票务：只订真正想去的</h3>
@@ -331,16 +469,31 @@
             <ul class="ticket-list">
               <li>
                 <span
-                  ><strong>Sleeping Bear Dunes</strong
+                  ><strong>Pictured Rocks / Sleeping Bear</strong
                   ><small
-                    >先确认已有年票是有效的 America the Beautiful
-                    通票；州立公园和私人景点另算。</small
+                    >检查已有 America the Beautiful 通票有效期；B 另包含
+                    Sleeping Bear。游船不属于公园入园票。</small
                   ></span
                 ><a
-                  href="https://www.nps.gov/slbe/planyourvisit/fees.htm"
+                  href="https://www.nps.gov/piro/planyourvisit/fees.htm"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >票务 ↗</a
+                  >NPS 票务 ↗</a
+                >
+              </li>
+              <li>
+                <span
+                  ><strong>州立公园 · 野猪山 / 大泉</strong
+                  ><small
+                    >按选定路线另查 Michigan Recreation
+                    Passport，确认租车车牌适用类别；A 还有 Copper Peak 现场票，C
+                    的画岩游船可选。</small
+                  ></span
+                ><a
+                  href="https://www.michigan.gov/recsearch/parks/porkies"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >DNR 信息 ↗</a
                 >
               </li>
               <li>
@@ -426,29 +579,34 @@
             <p class="eyebrow">A PLANNING ENVELOPE</p>
             <h3>两人地面预算</h3>
             <p>
-              规划占位，非实时询价。按两人同住、9
-              晚付费住宿；机票、购物、国际段另算。
+              规划占位，非实时询价。按两人同住、10
+              晚付费住宿；机票、购物、国际段另算。<span id="budget-plan"
+                >预算随方案切换。</span
+              >
             </p>
           </div>
           <div class="budget-lines">
             <div>
-              <span>住宿 · 9 晚 × $180–320</span><strong>$1,620–2,880</strong>
+              <span>住宿 · 10 晚 × $180–320</span><strong>$1,800–3,200</strong>
             </div>
             <div>
-              <span>租车＋油费＋停车 · 约 3 天</span><strong>$350–650</strong>
+              <span>租车＋油费＋停车 · 约 5 天</span
+              ><strong id="budget-car">$600–1,050</strong>
             </div>
             <div>
-              <span>餐饮 · 10 天 × 两人 $80–140</span
-              ><strong>$800–1,400</strong>
+              <span>餐饮 · 11 天 × 两人 $80–140</span
+              ><strong>$880–1,540</strong>
             </div>
             <div>
-              <span>景点＋城市交通 · 两人</span><strong>$400–700</strong>
+              <span>景点＋城市交通 · 两人</span><strong>$400–800</strong>
             </div>
             <div class="budget-total">
-              <span>合计 · 美元</span><strong>$3,170–5,630</strong>
+              <span>合计 · 美元</span
+              ><strong id="budget-total">$3,680–6,590</strong>
             </div>
             <small
-              >另留约 15% 缓冲：约 $3,650–6,475。住家可减去 SF
+              >另留约 15% 缓冲：<span id="budget-buffer">约 $4,240–7,580</span
+              >。住家可减去 SF
               酒店；酒店税费、租车保险与押金需逐项核对。租车按取还时间计费，跨过
               24 小时节点可能多计一天。</small
             >
@@ -482,10 +640,8 @@
           >
           <label
             ><input type="checkbox" data-check="flights" /><span
-              ><strong>先查 SFO–ORD、ORD–TVC、TVC–ORD</strong
-              ><small
-                >保留登记拍照时间与睡眠；检查行李、转机及退改条件。</small
-              ></span
+              ><strong>先查 10/1 晚 SFO–ORD</strong
+              ><small>保留 10/1 登记与睡眠；三套都无需 TVC 航段。</small></span
             ></label
           >
           <label
@@ -498,29 +654,38 @@
           >
           <label
             ><input type="checkbox" data-check="car" /><span
-              ><strong>TVC 同点取还车</strong
+              ><strong>ORD 同点取还车</strong
               ><small
-                >10/3 取、10/6 还；确认驾驶证、驾驶人、保险及柜台时间。</small
+                >10/2 取、10/6
+                还；核对额外驾驶人、保险、收费公路及还车时间。</small
               ></span
             ></label
           >
           <label
-            ><input type="checkbox" data-check="hotel" /><span
+            ><input
+              type="checkbox"
+              data-check="hotel"
+              data-plan-check="true"
+            /><span
               ><strong>预订可取消住宿</strong
-              ><small>密歇根连住三晚；ORD 凌晨入住提前告知酒店。</small></span
+              ><small
+                >按当前方案预订沿线 4 晚；ORD 酒店订 10/1 入住，若 10/2
+                凌晨到店提前告知。</small
+              ></span
             ></label
           >
           <label
             ><input type="checkbox" data-check="color" /><span
               ><strong>出发前 3–5 天复查秋色与路况</strong
               ><small
-                >Pure Michigan、NPS、公路公告；确定 10/4–5 顺序。</small
+                >上半岛秋色报告、NPS、DNR；A 另确认 Copper Peak 10/4
+                运营。</small
               ></span
             ></label
           >
           <label
             ><input type="checkbox" data-check="tickets" /><span
-              ><strong>订游船与一个纽约观景台</strong
+              ><strong>按选定路线订项目与一个纽约观景台</strong
               ><small>10/9 选博物馆或登岛；避免不可退的紧密衔接。</small></span
             ></label
           >
@@ -542,7 +707,7 @@
             ><input type="checkbox" data-check="pass" /><span
               ><strong>带有效公园通票与证件</strong
               ><small
-                >核对持卡人和有效期；按所走步道的官方建议准备户外用品。</small
+                >核对国家公园通票有效期；州立公园和私人项目另购。</small
               ></span
             ></label
           >
@@ -554,35 +719,52 @@
       <section class="sources" aria-labelledby="sources-title">
         <h2 id="sources-title">资料与更新</h2>
         <p>
-          规划整理于
-          2026/9/21。秋色是季节规律与路线判断，不是指定日期的保证；航班、门票与住宿均未预订。车程为规划估算，未查询实时交通。
+          三方案更新于
+          2026/9/21。秋色是季节规律与路线判断，不是指定日期的保证。航班时刻与余票未核实，页面不表示已完成预订。长途路段参考
+          OSRM
+          道路估算并预留取整余量；总里程、车程为规划区间，不含实时交通、休息与观景。
         </p>
         <div class="source-links">
           <a
-            href="https://www.michigan.org/fall"
+            href="https://www.uptravel.com/outdoors-recreation/fall-colors/"
             target="_blank"
             rel="noopener noreferrer"
-            >Pure Michigan 秋色图 ↗</a
+            >上半岛最新秋色报告 ↗</a
           ><a
-            href="https://petoskeyarea.com/planning/scenic-routes/"
+            href="https://www.nps.gov/piro/faqs.htm"
             target="_blank"
             rel="noopener noreferrer"
-            >Petoskey 官方自驾路线 ↗</a
+            >Pictured Rocks 秋色时段 ↗</a
           ><a
-            href="https://www.nps.gov/slbe/planyourvisit/conditions.htm"
+            href="https://www.nps.gov/piro/planyourvisit/conditions.htm"
             target="_blank"
             rel="noopener noreferrer"
-            >Sleeping Bear 开放状况 ↗</a
+            >画岩开放与天气 ↗</a
           ><a
-            href="https://www.architecture.org/faq/river-cruise"
+            href="https://www.munising.org/explore/hiawatha-national-forest/"
             target="_blank"
             rel="noopener noreferrer"
-            >CAC 游船说明 ↗</a
+            >Hiawatha 森林 ↗</a
+          ><a
+            href="https://www.michigan.gov/recsearch/parks/porkies"
+            target="_blank"
+            rel="noopener noreferrer"
+            >野猪山官方信息 ↗</a
+          ><a
+            href="https://copperpeak.net/the-adventure-ride/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Copper Peak 2026 运营 ↗</a
+          ><a
+            href="https://www.michigan.gov/recsearch/parks/palmsbook"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Kitch-iti-kipi ↗</a
           ><a
             href="https://ylzhao.me/agents/061026-yellow-stone.html"
             target="_blank"
             rel="noopener noreferrer"
-            >参考页面：Yellowstone Trip Plan ↗</a
+            >最初页面参考 ↗</a
           >
         </div>
         <p class="privacy-note">
