@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f6f4ed" />
+    <meta
+      name="description"
+      content="十月的湖与城：密歇根自驾赏秋、芝加哥、波士顿与纽约旅行手册。每日行程、互动地图、预订与出行清单。"
+    />
+    <title>十月的湖与城 · 2026 秋日旅行手册</title>
+    <link rel="stylesheet" href="autumn-trip/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="autumn-trip/style.css" />
+    <script defer src="autumn-trip/leaflet/leaflet.js"></script>
+    <script defer src="autumn-trip/data.js"></script>
+    <script defer src="autumn-trip/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到行程</a>
+    <header class="site-header">
+      <a class="wordmark" href="./"
+        ><span class="brand-mark" aria-hidden="true">f.</span> FENG'S PERSONAL
+        ATLAS</a
+      >
+      <div class="header-actions">
+        <span class="edition">AUTUMN / 2026</span
+        ><button id="print-button" class="quiet-button" type="button">
+          打印 / 保存 PDF ↗
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="trip-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="tiny-leaf" aria-hidden="true">✳</span> OCT 02 — OCT 12
+            · A JOURNEY TOGETHER
+          </p>
+          <h1 id="trip-title">
+            十月的<span>湖与城</span><i aria-hidden="true">.</i>
+          </h1>
+          <p class="hero-description">
+            把秋天留给湖岸与森林，把夜晚留给城市。<br />从旧金山的纪念日出发，在密歇根慢慢找秋色，再一路向东。
+          </p>
+          <div class="hero-tags">
+            <span>密歇根自驾 3 晚</span><span>芝加哥 · 波士顿 · 纽约</span
+            ><span>双人旅行 · 建议版</span>
+          </div>
+        </div>
+        <div
+          class="route-art"
+          aria-label="路线：旧金山、密歇根、芝加哥、波士顿、纽约、旧金山、上海"
+        >
+          <div class="art-caption">THE LONG WAY, TOGETHER</div>
+          <div class="art-route">
+            <span>SF</span><b>↗</b
+            ><span class="art-destination"
+              >Michigan<small>LAKES & FALL COLORS</small></span
+            ><b>↘</b>
+          </div>
+          <div class="art-route second">
+            <span>Chicago</span><b>→</b><span>Boston</span><b>→</b
+            ><span>NYC</span>
+          </div>
+          <div class="art-footer">
+            <span>01 / THE AUTUMN EDITION</span><span>→ SF → SHANGHAI</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="planning-note">
+        <span class="note-dot" aria-hidden="true"></span>
+        <p>
+          <strong>先按 2026 年、机票可调整规划。</strong>保留 10/2
+          白天登记拍照；原东海岸航班仅作参考，未核实班次。所有时间为当地时间。10/11
+          从 SFO 出发，预计 <strong>10/12 抵达上海</strong>，以出票日期为准。
+        </p>
+      </aside>
+
+      <nav class="section-nav" aria-label="页面章节">
+        <a href="#itinerary" class="active">01 行程与地图</a
+        ><a href="#decisions">02 路线选择</a><a href="#booking">03 预订与预算</a
+        ><a href="#checklist">04 出行清单</a>
+      </nav>
+
+      <section
+        id="itinerary"
+        class="itinerary-section"
+        aria-labelledby="itinerary-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DAY BY DAY</p>
+            <h2 id="itinerary-title">一路向秋天</h2>
+          </div>
+          <p class="section-hint">
+            选择日期，查看当天行程与地图 <span aria-hidden="true">↙</span>
+          </p>
+        </div>
+        <div id="day-nav" class="day-nav" aria-label="选择行程日期"></div>
+        <div class="planner">
+          <article
+            id="day-detail"
+            class="day-detail"
+            aria-live="polite"
+            aria-atomic="true"
+          ></article>
+          <div class="map-panel">
+            <div class="map-toolbar">
+              <span
+                ><span class="live-dot" aria-hidden="true"></span> THE TRAVEL
+                MAP</span
+              >
+              <div class="map-switch">
+                <button id="day-map" type="button" aria-pressed="true">
+                  当天</button
+                ><button id="michigan-map" type="button" aria-pressed="false">
+                  密歇根</button
+                ><button id="all-map" type="button" aria-pressed="false">
+                  全程
+                </button>
+              </div>
+            </div>
+            <div id="map" aria-label="互动行程地图"></div>
+            <p id="map-status" class="map-status" role="status" hidden></p>
+            <div class="map-caption">
+              <span
+                ><i class="legend-line" aria-hidden="true"></i>
+                连线仅示意游览顺序，不是道路导航</span
+              ><span>点标记查看地点 ↗</span>
+            </div>
+            <div class="map-bottom">
+              <span class="map-bottom-icon" aria-hidden="true">✳</span>
+              <div>
+                <strong>追秋色，也给天气留一点余地。</strong>
+                <p>10/4 与 10/5 可对调：晴天去湖岸，秋色更好的一天留给内陆。</p>
+              </div>
+              <a
+                href="https://www.michigan.org/fall"
+                target="_blank"
+                rel="noopener noreferrer"
+                >官方秋色图 ↗</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="overview-heading">
+          <h3>全程一览</h3>
+          <span>点击一行返回当天详情</span>
+        </div>
+        <div id="overview" class="overview"></div>
+        <noscript
+          ><p class="notice">
+            启用 JavaScript 可查看每日详情和互动地图。路线：10/2
+            旧金山→芝加哥机场过夜；10/3–5 Traverse City 自驾；10/6 芝加哥；10/7
+            波士顿；10/8–9 纽约；10/10 旧金山；10/11 飞上海，10/12
+            抵达。下方预订、路线与清单信息无需 JavaScript。
+          </p></noscript
+        >
+      </section>
+
+      <section
+        id="decisions"
+        class="content-section"
+        aria-labelledby="decisions-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A LITTLE LESS RUSH</p>
+            <h2 id="decisions-title">这趟旅行，怎么走更好</h2>
+          </div>
+          <span class="section-number">02</span>
+        </div>
+        <div class="decision-grid">
+          <article class="decision-card recommended">
+            <span class="card-label">推荐 · 自然与城市兼顾</span>
+            <h3>飞到密歇根，再开始自驾</h3>
+            <p>
+              10/2 晚 SFO → ORD，在机场附近过夜；10/3 白天 ORD → TVC，取车；10/6
+              TVC 原地还车后飞 ORD。Traverse City
+              连住三晚，省掉换酒店和跨州还车。
+            </p>
+            <p>
+              <strong>先查到合适的两段 TVC 航班，再锁定酒店。</strong
+              >机场官网列有芝加哥航线，但这里未核实 10/3、10/6 班次与余票。10/6
+              尽量选中午前抵达 ORD 的班次；若更晚，删去当天游船。
+            </p>
+            <a
+              href="https://tvcairport.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >TVC 官方航线与机场信息 ↗</a
+            >
+          </article>
+          <article class="decision-card">
+            <span class="card-label">备选 · 不想再加短途航班</span>
+            <h3>芝加哥往返自驾，或留在周边</h3>
+            <p>
+              ORD ↔ Traverse City 单程按
+              <strong>6–7 小时纯驾驶、7–8 小时含休息</strong
+              >预留，实际以导航为准。向东进入密歇根，钟表快一小时；返程慢一小时。
+            </p>
+            <p>
+              若坚持全程开车：10/3 北上、10/4–5 游玩、10/6
+              全天返回，芝加哥只留晚餐。若想轻松些，就连住芝加哥，选 Morton
+              Arboretum 一日游；10 月初可能仍偏绿。
+            </p>
+            <a
+              href="https://mortonarb.org/blog/top-spots-to-see-fall-color/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >芝加哥周边秋色时段说明 ↗</a
+            >
+          </article>
+          <article class="decision-card">
+            <span class="card-label">秋色策略 · 不承诺满山红叶</span>
+            <h3>内陆优先，树隧道作备选</h3>
+            <p>
+              当地旅游局通常预计 Petoskey 区域在 10 月第二、三周达到高峰，Tunnel
+              of Trees 更晚。10/3–5
+              偏早，因此主线选择湖景、沙丘和内陆森林，让风景不只依赖红叶。
+            </p>
+            <p>
+              <strong>截至 2026/9/21，树隧道有路段封闭绕行。</strong
+              >若临行秋色与道路条件合适，可用 Petoskey → Harbor Springs →
+              开放路段替换 10/5，不能直接照搬旧攻略跑完整条 M-119。
+            </p>
+            <a
+              href="https://petoskeyarea.com/planning/the-seasons/fall/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >秋色季节说明 ↗</a
+            >
+            <a
+              href="https://petoskeyarea.com/tunnel-of-trees-closure-information/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >封路与绕行图 ↗</a
+            >
+          </article>
+        </div>
+        <div class="editor-note">
+          <strong>给东海岸做一点减法</strong>
+          <p>
+            纽约观景台选一个就够：主线保留 SUMMIT，帝国大厦改外观，Top of the
+            Rock 可替换 SUMMIT。10/9
+            在「大都会＋中央公园」和「自由女神登岛＋下城」之间二选一，地图会随选择切换。Boston
+            → NYC 如未出票，也可比较 Amtrak
+            的市中心到市中心车次，按实际抵达时间调整下午。
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="booking"
+        class="content-section"
+        aria-labelledby="booking-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MAKE IT HAPPEN</p>
+            <h2 id="booking-title">预订与落脚</h2>
+          </div>
+          <span class="section-number">03</span>
+        </div>
+        <div class="booking-grid">
+          <article class="paper-card">
+            <h3>住在哪里</h3>
+            <div class="stay-row">
+              <time>10/2</time>
+              <div>
+                <strong>ORD 机场附近 · 1 晚</strong>
+                <p>
+                  确认凌晨抵达仍可入住、接驳车运行时间；若落地已是 10/3
+                  凌晨，酒店仍订 10/2 入住，并告知晚到。
+                </p>
+              </div>
+            </div>
+            <div class="stay-row">
+              <time>10/3–5</time>
+              <div>
+                <strong>Traverse City · 3 晚</strong>
+                <p>
+                  Downtown / West Bay：晚餐散步方便；East
+                  Bay：适合比较含停车位的房型。选可取消、停车明确的住宿。
+                </p>
+              </div>
+            </div>
+            <div class="stay-row">
+              <time>10/6</time>
+              <div>
+                <strong>Chicago Loop / River North · 1 晚</strong>
+                <p>
+                  游船与市区步行方便；次日原计划 07:00 飞
+                  BOS，需接受很早出门，或改晚一班。
+                </p>
+              </div>
+            </div>
+            <div class="stay-row">
+              <time>10/7</time>
+              <div>
+                <strong>Boston Back Bay · 1 晚</strong>
+                <p>
+                  方便公共图书馆、Newbury
+                  Street；早到先寄存行李，入住按酒店时间。
+                </p>
+              </div>
+            </div>
+            <div class="stay-row">
+              <time>10/8–9</time>
+              <div>
+                <strong>NYC Midtown / Penn Station 附近 · 2 晚</strong>
+                <p>两晚同一家，方便市内交通与去 EWR；机场交通时间留足余量。</p>
+              </div>
+            </div>
+            <div class="stay-row">
+              <time>10/10</time>
+              <div>
+                <strong>SF 家中，或 SFO 附近 · 1 晚</strong>
+                <p>给国际段前一晚留缓冲，不再安排远途活动。</p>
+              </div>
+            </div>
+          </article>
+          <article class="paper-card">
+            <h3>票务：只订真正想去的</h3>
+            <p class="small-muted">
+              原笔记中的 $26 / $44 / $48 / $62
+              不作现价使用。按出行日期查看官方含税价格与退改条款。
+            </p>
+            <ul class="ticket-list">
+              <li>
+                <span
+                  ><strong>Sleeping Bear Dunes</strong
+                  ><small
+                    >先确认已有年票是有效的 America the Beautiful
+                    通票；州立公园和私人景点另算。</small
+                  ></span
+                ><a
+                  href="https://www.nps.gov/slbe/planyourvisit/fees.htm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >票务 ↗</a
+                >
+              </li>
+              <li>
+                <span
+                  ><strong>Chicago 建筑游船</strong
+                  ><small
+                    >推荐 CAC / First Lady，官方时长 90
+                    分钟；提前到码头。</small
+                  ></span
+                ><a
+                  href="https://www.architecture.org/city-tours/river-cruise"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >预订 ↗</a
+                >
+              </li>
+              <li>
+                <span
+                  ><strong>SUMMIT / Top of the Rock</strong
+                  ><small
+                    >二选一。原笔记里的洛克菲勒链接实际指向帝国大厦，已更正。</small
+                  ></span
+                ><span class="ticket-links"
+                  ><a
+                    href="https://summitov.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >SUMMIT ↗</a
+                  ><a
+                    href="https://www.rockefellercenter.com/tickets/top-of-the-rock-observation-deck"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Top of the Rock ↗</a
+                  ></span
+                >
+              </li>
+              <li>
+                <span
+                  ><strong>The Met 大都会博物馆</strong
+                  ><small
+                    >主线安排 10/9 上午；票种与营业时间以官网为准。</small
+                  ></span
+                ><a
+                  href="https://www.metmuseum.org/plan-your-visit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >参观 ↗</a
+                >
+              </li>
+              <li>
+                <span
+                  ><strong>自由女神登岛 · 替代路线</strong
+                  ><small
+                    >只从 NPS
+                    链接进入官方渡轮售票；预留半天，登冠／基座票另核。</small
+                  ></span
+                ><a
+                  href="https://www.nps.gov/stli/planyourvisit/index.htm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >官方入口 ↗</a
+                >
+              </li>
+              <li>
+                <span
+                  ><strong>Boston → NYC · 火车备选</strong
+                  ><small
+                    >如机票未定，比较 South Station → New York Penn /
+                    Moynihan。</small
+                  ></span
+                ><a
+                  href="https://www.amtrak.com/northeast-regional-train"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >查车次 ↗</a
+                >
+              </li>
+            </ul>
+          </article>
+        </div>
+        <div class="budget-card">
+          <div>
+            <p class="eyebrow">A PLANNING ENVELOPE</p>
+            <h3>两人地面预算</h3>
+            <p>
+              规划占位，非实时询价。按两人同住、9
+              晚付费住宿；机票、购物、国际段另算。
+            </p>
+          </div>
+          <div class="budget-lines">
+            <div>
+              <span>住宿 · 9 晚 × $180–320</span><strong>$1,620–2,880</strong>
+            </div>
+            <div>
+              <span>租车＋油费＋停车 · 约 3 天</span><strong>$350–650</strong>
+            </div>
+            <div>
+              <span>餐饮 · 10 天 × 两人 $80–140</span
+              ><strong>$800–1,400</strong>
+            </div>
+            <div>
+              <span>景点＋城市交通 · 两人</span><strong>$400–700</strong>
+            </div>
+            <div class="budget-total">
+              <span>合计 · 美元</span><strong>$3,170–5,630</strong>
+            </div>
+            <small
+              >另留约 15% 缓冲：约 $3,650–6,475。住家可减去 SF
+              酒店；酒店税费、租车保险与押金需逐项核对。租车按取还时间计费，跨过
+              24 小时节点可能多计一天。</small
+            >
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="checklist"
+        class="content-section"
+        aria-labelledby="checklist-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BEFORE WE GO</p>
+            <h2 id="checklist-title">把琐事留在出发前</h2>
+          </div>
+          <span id="check-progress" class="progress-label" aria-live="polite"
+            >0 / 10 已完成</span
+          >
+        </div>
+        <p class="small-muted">
+          勾选记录保存在当前浏览器，不会同步到其他设备。
+        </p>
+        <div class="checklist-grid">
+          <label
+            ><input type="checkbox" data-check="dates" /><span
+              ><strong>确认年份、机票与上海抵达日</strong
+              ><small>按 2026 规划；原航班时间全部待核对。</small></span
+            ></label
+          >
+          <label
+            ><input type="checkbox" data-check="flights" /><span
+              ><strong>先查 SFO–ORD、ORD–TVC、TVC–ORD</strong
+              ><small
+                >保留登记拍照时间与睡眠；检查行李、转机及退改条件。</small
+              ></span
+            ></label
+          >
+          <label
+            ><input type="checkbox" data-check="cancel" /><span
+              ><strong>处理原黄石段订单</strong
+              ><small
+                >SFO–SLC、JAC–ORD、西黄石酒店与原租车，按各自条款处理。</small
+              ></span
+            ></label
+          >
+          <label
+            ><input type="checkbox" data-check="car" /><span
+              ><strong>TVC 同点取还车</strong
+              ><small
+                >10/3 取、10/6 还；确认驾驶证、驾驶人、保险及柜台时间。</small
+              ></span
+            ></label
+          >
+          <label
+            ><input type="checkbox" data-check="hotel" /><span
+              ><strong>预订可取消住宿</strong
+              ><small>密歇根连住三晚；ORD 凌晨入住提前告知酒店。</small></span
+            ></label
+          >
+          <label
+            ><input type="checkbox" data-check="color" /><span
+              ><strong>出发前 3–5 天复查秋色与路况</strong
+              ><small
+                >Pure Michigan、NPS、公路公告；确定 10/4–5 顺序。</small
+              ></span
+            ></label
+          >
+          <label
+            ><input type="checkbox" data-check="tickets" /><span
+              ><strong>订游船与一个纽约观景台</strong
+              ><small>10/9 选博物馆或登岛；避免不可退的紧密衔接。</small></span
+            ></label
+          >
+          <label
+            ><input type="checkbox" data-check="layers" /><span
+              ><strong>分层衣物、雨衣与舒适鞋</strong
+              ><small>薄羽绒／抓绒、防风外套、墨镜、防晒、润唇膏。</small></span
+            ></label
+          >
+          <label
+            ><input type="checkbox" data-check="offline" /><span
+              ><strong>下载离线地图、带充电宝和车充</strong
+              ><small
+                >相机、望远镜可选；这条常规自驾路线无需专门安排星链。</small
+              ></span
+            ></label
+          >
+          <label
+            ><input type="checkbox" data-check="pass" /><span
+              ><strong>带有效公园通票与证件</strong
+              ><small
+                >核对持卡人和有效期；按所走步道的官方建议准备户外用品。</small
+              ></span
+            ></label
+          >
+        </div>
+        <p id="storage-notice" class="small-muted" role="status" hidden>
+          当前浏览器无法保存勾选，刷新后会重置。
+        </p>
+      </section>
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">资料与更新</h2>
+        <p>
+          规划整理于
+          2026/9/21。秋色是季节规律与路线判断，不是指定日期的保证；航班、门票与住宿均未预订。车程为规划估算，未查询实时交通。
+        </p>
+        <div class="source-links">
+          <a
+            href="https://www.michigan.org/fall"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Pure Michigan 秋色图 ↗</a
+          ><a
+            href="https://petoskeyarea.com/planning/scenic-routes/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Petoskey 官方自驾路线 ↗</a
+          ><a
+            href="https://www.nps.gov/slbe/planyourvisit/conditions.htm"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Sleeping Bear 开放状况 ↗</a
+          ><a
+            href="https://www.architecture.org/faq/river-cruise"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CAC 游船说明 ↗</a
+          ><a
+            href="https://ylzhao.me/agents/061026-yellow-stone.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >参考页面：Yellowstone Trip Plan ↗</a
+          >
+        </div>
+        <p class="privacy-note">
+          此页通过个人网站的公开链接访问；已请求搜索引擎不收录，但链接并非私密。
+        </p>
+      </section>
+      <div id="print-itinerary" class="print-only"></div>
+    </main>
+    <footer class="site-footer">
+      <a href="./">← Personal atlas</a><span>GOOD DAYS, GREAT COMPANY.</span
+      ><a href="#trip-title">回到顶部 ↑</a>
+    </footer>
+  </body>
+</html>
