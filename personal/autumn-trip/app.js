@@ -511,4 +511,13 @@
   renderMap();
   renderPrint();
   updateProgress();
+  // Keep the selected route in view when the layout changes, including rotation.
+  if (map && typeof ResizeObserver !== "undefined") {
+    new ResizeObserver((entries) => {
+      if (entries[0].contentRect.width > 0 && entries[0].contentRect.height > 0) {
+        map.invalidateSize({ pan: false });
+        renderMap();
+      }
+    }).observe(document.getElementById("map"));
+  }
 })();
